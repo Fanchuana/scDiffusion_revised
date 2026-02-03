@@ -1,4 +1,52 @@
-.vscode
+# Python
 __pycache__/
-VAE/cache
-output/*
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Data
+data/
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.csv
+*.tsv
+
+# Logs
+log/
+logs/
+*.log
+
+# Notebooks
+.ipynb_checkpoints/
+*.ipynb_checkpoints*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# System
+.DS_Store
+Thumbs.db
+
+# Temporary
+*.tmp
+*.temp
+*.bak
+
+# Checkpoints
+
+.pt 
+.ckpt
+output/checkpoint

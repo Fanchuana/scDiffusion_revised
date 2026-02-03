@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ## scDiffusion: Conditional Generation of High-Quality Single-Cell Data Using Diffusion Model
 Welcome to the code base for scDiffusion, a model developed for the generation of scRNA-seq data. This model combines the power of latent diffusion model and pre-trained model. More details about this model: https://doi.org/10.1093/bioinformatics/btae518.
 
@@ -73,3 +74,7 @@ For multi-conditional generation and gradiante interpolation, refer to the comme
 **Experiments reproduce:**
 
 The scripts in the exp_script/ directory can be used to reproduce the results presented in the paper. You can refer the process in any of these scripts to rebuild the gene expression from latent space. The `exp_script/down_stream_analysis_muris.ipynb` can reproduce the marker genes result. The `exp_script/script_diffusion_umap_multi-condi.ipynb` can reproduce the result of two-conditonal generation. The `exp_script/script_diffusion_umap_trajectory.ipynb` can reproduce the result of Gradient Interpolation. The `exp_script/script_diffusion_umap.ipynb` can reproduce the UMAP shown in the paper. The `exp_script/script_static_eval.ipynb` can reproduce the statistical metrics mentioned in the paper.
+=======
+# scDiffusion_revised
+A revised scDiffusion using for VAE training.
+>>>>>>> f9bf524220563fd90bc2574db42f6bee935ef6f3

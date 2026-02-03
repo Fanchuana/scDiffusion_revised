@@ -81,6 +81,7 @@ def main():
         vae_path=args.vae_path,
         hidden_dim=args.latent_dim,
         train_vae=False,
+        cell_type_line=args.cell_type_line
     )
     if args.val_data_dir:
         val_data = load_data(
@@ -218,14 +219,15 @@ def create_argparser():
         microbatch=-1,
         schedule_sampler="uniform",
         resume_checkpoint="",
-        log_interval=100,
-        eval_interval=100,
+        log_interval=1000,
+        eval_interval=10000,
         save_interval=100000,
         vae_path='output/Autoencoder_checkpoint/muris_AE/model_seed=0_step=0.pt',
         latent_dim=128,
         model_path='output/classifier_checkpoint/classifier_muris',
         start_guide_time=500,
         num_class=12,
+        cell_type_line = 'cell_line'
     )
     num_class = defaults['num_class']
     defaults.update(classifier_and_diffusion_defaults())

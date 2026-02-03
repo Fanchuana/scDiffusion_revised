@@ -35,6 +35,7 @@ def prepare_vae(args, state_dict=None):
         data_dir=args["data_dir"],
         batch_size=args["batch_size"],
         train_vae=True,
+        cell_type_line = args["cell_type_line"]
     )
 
     autoencoder = VAE(
@@ -135,11 +136,12 @@ def parse_arguments():
     parser.add_argument("--max_minutes", type=int, default=3000)
     parser.add_argument("--checkpoint_freq", type=int, default=50000)
     parser.add_argument("--batch_size", type=int, default=128)
-    parser.add_argument("--state_dict", type=str, default="/data1/lep/Workspace/guided-diffusion/scimilarity-main/models/annotation_model_v1")  # if pretrain
+    parser.add_argument("--state_dict", type=str, default="/work/home/cryoem666/xyf/temp/pycharm/scimilarity/file")  # if pretrain
     # parser.add_argument("--state_dict", type=str, default=None)   # if not pretrain
 
     parser.add_argument("--save_dir", type=str, default='../output/ae_checkpoint/muris_AE')
     parser.add_argument("--sweep_seeds", type=int, default=200)
+    parser.add_argument("--cell_type_line", type=str, default='cell_line')  # for muris use 'cell_ontology_class', for sapiens use 'celltype'
     return dict(vars(parser.parse_args()))
 
 

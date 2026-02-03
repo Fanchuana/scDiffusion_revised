@@ -2,7 +2,6 @@ import math
 import random
 
 from PIL import Image
-import blobfile as bf
 import numpy as np
 from torch.utils.data import DataLoader, Dataset
 
@@ -44,6 +43,9 @@ def load_data(
     deterministic=False,
     train_vae=False,
     hidden_dim=128,
+    cell_type_line='cell_line',
+    use_hvg = True,
+    preprocess = False
 ):
     """
     For a dataset, create a generator over (cells, kwargs) pairs.
@@ -59,25 +61,31 @@ def load_data(
         raise ValueError("unspecified data directory")
 
     adata = sc.read_h5ad(data_dir)
-    
-    # preporcess the data. modify this part if use your own dataset. the gene expression must first norm1e4 then log1p
-    sc.pp.filter_genes(adata, min_cells=3)
-    sc.pp.filter_cells(adata, min_genes=10)
-    adata.var_names_make_unique()
-
+    if preprocess:
+        # preporcess the data. modify this part if use your own dataset. the gene expression must first norm1e4 then log1p
+        sc.pp.filter_genes(adata, min_cells=3)
+        sc.pp.filter_cells(adata, min_genes=10)
+        adata.var_names_make_unique()
+        sc.pp.normalize_total(adata, target_sum=1e4)
+        sc.pp.log1p(adata)
+    else:
+        # if the data is already preprocessed, just make the gene name unique
+        adata.var_names_make_unique()
     # if generate ood data, left this as the ood data
     # selected_cells = (adata.obs['organ'] != 'mammary') | (adata.obs['celltype'] != 'B cell')  
     # adata = adata[selected_cells, :]  
 
-    classes = adata.obs['celltype'].values
+    classes = adata.obs[cell_type_line].values
     label_encoder = LabelEncoder()
     labels = classes
     label_encoder.fit(labels)
     classes = label_encoder.transform(labels)
 
-    sc.pp.normalize_total(adata, target_sum=1e4)
-    sc.pp.log1p(adata)
-
+    if use_hvg:
+        if 'highly_variable' not in adata.var.columns:
+            sc.pp.highly_variable_genes(adata, n_top_genes=2000, subset=True)
+        else:
+            adata = adata[:, adata.var['highly_variable']]
     cell_data = adata.X.toarray()
 
     # turn the gene expression into latent space. use this if training the diffusion backbone.
